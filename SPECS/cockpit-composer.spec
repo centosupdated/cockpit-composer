@@ -1,7 +1,6 @@
-# This spec file has been automatically updated
-Version:        1
-Release: 1%{?dist}
 Name:           cockpit-composer
+Version:        9
+Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
 License:        MIT
@@ -25,8 +24,8 @@ the cloud. It integrates into Cockpit as a frontend for Lorax Composer.
 # Nothing to build
 
 %install
-mkdir -p %{buildroot}/%{_datadir}/cockpit/welder
-cp -a public/dist/* %{buildroot}/%{_datadir}/cockpit/welder
+mkdir -p %{buildroot}/%{_datadir}/cockpit/composer
+cp -a public/dist/* %{buildroot}/%{_datadir}/cockpit/composer
 mkdir -p %{buildroot}/%{_datadir}/metainfo/
 appstream-util validate-relax --nonet io.weldr.cockpit-composer.metainfo.xml
 cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
@@ -34,10 +33,13 @@ cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
 %files
 %doc README.md
 %license LICENSE.txt
-%{_datadir}/cockpit/welder
+%{_datadir}/cockpit/composer
 %{_datadir}/metainfo/*
 
 %changelog
+* Fri Oct 25 2019 Martin Pitt <mpitt@redhat.com> - 9-1
+- Translation updates rhbz#1733995
+
 * Wed Jun 05 2019 Martin Pitt <mpitt@redhat.com> - 1-1
 - New version 1
 - Translation updates rhbz#1688273
