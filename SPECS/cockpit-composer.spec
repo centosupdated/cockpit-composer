@@ -1,5 +1,5 @@
 Name:           cockpit-composer
-Version:        22
+Version:        22.1
 Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
