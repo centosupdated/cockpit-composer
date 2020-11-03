@@ -1,25 +1,29 @@
-# This spec file has been automatically updated
-Version:        12.1
-Release: 1%{?dist}
 Name:           cockpit-composer
+Version:        22.1
+Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
 License:        MIT
 URL:            http://weldr.io/
-Source0:        https://github.com/weldr/cockpit-composer/releases/download/%{version}/cockpit-composer-%{version}.tar.gz
+Source0:        https://github.com/osbuild/cockpit-composer/releases/download/%{version}/cockpit-composer-%{version}.tar.gz
 
 BuildArch:      noarch
 BuildRequires:  libappstream-glib
 
 Requires:       cockpit
-Requires:       lorax-composer
+%if 0%{?fedora} >= 33 || 0%{?rhel} >= 8
+Requires: osbuild-composer >= 14
+%else
+Requires: weldr
+Suggests: osbuild-composer >= 14
+%endif
 
 %description
 Composer generates custom images suitable for deploying systems or uploading to
-the cloud. It integrates into Cockpit as a frontend for Lorax Composer.
+the cloud. It integrates into Cockpit as a frontend for osbuild.
 
 %prep
-%setup -q -n cockpit-composer-%{version}
+%setup -q -n cockpit-composer
 
 %build
 # Nothing to build
@@ -38,6 +42,27 @@ cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
 %{_datadir}/metainfo/*
 
 %changelog
+* Wed Jul 15 2020 Jacob Kozol <jkozol@redhat.com> - 22.1-1
+- Patternfly imports are standardized to be consistent with cockpit
+- Cancel image build button bug fixed
+- Empty components state provides a help message
+- Wizard component has bug fixes and is refactored for future scalability
+- Test updates
+- ESLint upgraded to version 7 and the code style is improved
+- Translation files are updated from fedora weblate
+- Cockpit-composer's dependency on osbuild-composer  is more specific
+- Coverity scan is now supported to help improve code quality
+- Resolves: #1820539 
+
+* Wed Jun 14 2020 Lars Karlitski <larskarlitski@redhat.com> - 21.1-1
+- Support setting parameters (ref and parent) for ostree images
+- Loosen restrictions on password strength
+- Various UI refinements
+
+* Wed Jun 08 2020 Lars Karlitski <larskarlitski@redhat.com> - 20.1-1
+- Migrate to the osbuild-composer backend
+- Supports uploading images to AWS and Azure
+
 * Wed Feb 19 2020 Matej Marusak <mmarusak@redhat.com> - 12.1-1
 - Fix integration tests, external test repository URL ceased to exist
 - Translation updates rhbz#1784453
