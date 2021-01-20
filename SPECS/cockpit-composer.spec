@@ -1,5 +1,5 @@
 Name:           cockpit-composer
-Version:        27
+Version:        28
 Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
@@ -42,6 +42,12 @@ cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
 %{_datadir}/metainfo/*
 
 %changelog
+* Mon Jan 18 2021 Jacob Kozol <jkozol@redhat.com> - 28-1
+- Use sentence case rather than title case
+- Add and update tests
+- Update translations from weblate
+- Update minor NPM dependencies
+
 * Thu Dec 10 2020 Jacob Kozol <jkozol@redhat.com> - 27-1
 - Sync with upstream release 27
 - Add additional form validation for the Create Image Wizard
