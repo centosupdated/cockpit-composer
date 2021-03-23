@@ -1,5 +1,5 @@
 Name:           cockpit-composer
-Version:        29
+Version:        29.1
 Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
@@ -42,6 +42,12 @@ cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
 %{_datadir}/metainfo/*
 
 %changelog
+* Fri Mar 19 2021 Jacob Kozol <jkozol@redhat.com> - 29.1-1
+- Add RHEL for Edge Container and Installer image types
+- Update translations
+- Add tests for new image types
+- Improve test reliability
+
 * Mon Feb 22 2021 Jacob Kozol <jkozol@redhat.com> - 29-1
 - Add ability to upload to VMWare
 - Add support for additional ostree parameters
