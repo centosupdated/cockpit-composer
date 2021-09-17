@@ -1,5 +1,5 @@
 Name:           cockpit-composer
-Version:        31
+Version:        31.1
 Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
@@ -42,6 +42,9 @@ cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
 %{_datadir}/metainfo/*
 
 %changelog
+* Tue Sep 14 2021 Jacob Kozol <jkozol@redhat.com> - 31.1-1
+- Update translation files
+
 * Thu Aug 26 2021 Jacob Kozol <jkozol@redhat.com> - 31-1
 - Add new ostree image types
 - Improve loading state when waiting for api responses
