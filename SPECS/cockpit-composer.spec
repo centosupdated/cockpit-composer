@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        32
+Version:        33
 Release:        1%{?dist}
 Name:           cockpit-composer
 Summary:        Composer GUI for use with Cockpit
@@ -43,6 +43,11 @@ cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
 %{_datadir}/metainfo/*
 
 %changelog
+* Fri Feb 04 2022 Jacob Kozol <jkozol@redhat.com> - 33-1
+- Add support for OCI upload target
+- Update translations
+- Update dependencies
+
 * Wed Dec 01 2021 Jacob Kozol <jkozol@redhat.com> - 32-1
 - Add Edge Raw, RHEL Installer, Edge Simplified Installer image types
 - Improve user account modal responsiveness
