@@ -1,5 +1,5 @@
 Name:           cockpit-composer
-Version:        31
+Version:        35
 Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
@@ -42,6 +42,24 @@ cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
 %{_datadir}/metainfo/*
 
 %changelog
+* Thu Feb 24 2022 Jacob Kozol <jacobdkozol@gmail.com> - 35-1
+- New upstream release
+
+* Wed Feb 23 2022 Jacob Kozol <jacobdkozol@gmail.com> - 34-1
+- New upstream release
+
+* Fri Feb 04 2022 Jacob Kozol <jkozol@redhat.com> - 33-1
+- Add support for OCI upload target
+- Update translations
+- Update dependencies
+
+* Wed Dec 01 2021 Jacob Kozol <jkozol@redhat.com> - 32-1
+- Add Edge Raw, RHEL Installer, Edge Simplified Installer image types
+- Improve user account modal responsiveness
+- Update tests
+- Update minor NPM dependencies
+- Update translation files
+
 * Thu Aug 26 2021 Jacob Kozol <jkozol@redhat.com> - 31-1
 - Add new ostree image types
 - Improve loading state when waiting for api responses
