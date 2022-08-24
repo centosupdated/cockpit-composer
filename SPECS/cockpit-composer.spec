@@ -1,5 +1,5 @@
 Name:           cockpit-composer
-Version:        39
+Version:        40
 Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
@@ -42,6 +42,9 @@ cp -a io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/metainfo/
 %{_datadir}/metainfo/*
 
 %changelog
+* Tue Aug 23 2022 Jacob Kozol <jkozol@redhat.com> - 40-1
+- New upstream release
+
 * Fri Aug 19 2022 Jacob Kozol <jkozol@redhat.com> - 39-1
 - New upstream release
 
