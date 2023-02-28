@@ -1,5 +1,5 @@
 Name:           cockpit-composer
-Version:        43
+Version:        44
 Release:        1%{?dist}
 Summary:        Composer GUI for use with Cockpit
 
@@ -40,6 +40,9 @@ cp -a public/io.weldr.cockpit-composer.metainfo.xml %{buildroot}/%{_datadir}/met
 %{_datadir}/metainfo/*
 
 %changelog
+* Thu Feb 23 2023 imagebuilder-bot <imagebuilder-bots+imagebuilder-bot@redhat.com> - 44-1
+- New upstream release
+
 * Wed Feb 15 2023 imagebuilder-bot <imagebuilder-bots+imagebuilder-bot@redhat.com> - 43-1
 - New upstream release
 
